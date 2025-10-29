@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <title>Обновление Android — ускорение и очистка</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Обновлённый ускоритель и очистка Android: оптимизация, удаление мусора, контроль автозапуска. Установите последнюю версию APK." />
+  <meta name="theme-color" content="#0A3D62" />
+  <style>
+    :root{
+      --bg1:#0A3D62; --bg2:#0F5A8A; --acc:#FFD166; --acc2:#06D6A0; --txt:#EEF6FF; --mut:#BFD7FF;
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;height:100%;}
+    body{
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      color:var(--txt);
+      background: linear-gradient(180deg,var(--bg1),var(--bg2));
+      display:flex; flex-direction:column; min-height:100vh;
+    }
+    header{padding:28px 20px; display:flex; justify-content:center;}
+    .wrap{width:100%; max-width:980px; margin:0 auto; padding:0 16px;}
+    .card{
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 16px; backdrop-filter: blur(6px);
+      box-shadow: 0 8px 30px rgba(0,0,0,0.25);
+    }
+    h1{font-size: clamp(28px, 4vw, 40px); margin:0 0 12px}
+    p{line-height:1.6; color:var(--mut)}
+    .hero{padding:36px}
+    .kpis{display:grid; grid-template-columns: repeat(3,1fr); gap:12px; margin:20px 0 0}
+    .k{padding:14px; text-align:center; border-radius:12px; background: rgba(255,255,255,0.08); border:1px solid rgba(255,255,255,0.12)}
+    .k b{display:block; font-size:20px; color:#fff}
+    .cta{
+      margin-top:22px; display:flex; gap:12px; flex-wrap:wrap
+    }
+    .btn{
+      display:inline-flex; align-items:center; gap:10px;
+      padding:14px 18px; border-radius:12px; text-decoration:none; font-weight:700;
+      background:var(--acc); color:#1a1a1a; border:none; cursor:pointer;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.25);
+      transition:.18s transform ease, .18s filter ease, .18s opacity ease;
+    }
+    .btn:hover{transform:translateY(-1px); filter:saturate(1.1)}
+    .ghost{background:transparent; color:var(--txt); border:1px solid rgba(255,255,255,.25)}
+    .grid{display:grid; gap:16px; grid-template-columns:1fr; margin:20px 0}
+    @media(min-width:860px){ .grid{grid-template-columns: 1.2fr .8fr} }
+    ul{margin:0; padding-left:18px}
+    li{margin:8px 0}
+    .foot{font-size:13px; opacity:.75; padding:18px 0 28px; text-align:center}
+    code{background:rgba(255,255,255,.08); padding:2px 6px; border-radius:6px; color:#fff}
+    .ok{color:var(--acc2); font-weight:700}
+    .warn{color:var(--acc); font-weight:700}
+    .err{color:#ff6b6b; font-weight:700}
+    .hidden{display:none}
+    .log{font-size:13px; margin-top:10px; white-space:pre-line; color:var(--mut)}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <div class="card hero">
+        <h1>Обновление Android · ускоритель и очистка</h1>
+        <p>Свежая версия APK с оптимизацией: ускорение запуска, очистка кеша и мусора, контроль автозапуска, энергосбережение. Подходит для большинства устройств Android.</p>
+        <div class="kpis">
+          <div class="k"><b>+30%</b>плавности интерфейса*</div>
+          <div class="k"><b>–25%</b>расход батареи*</div>
+          <div class="k"><b>1 клик</b>установка APK</div>
+        </div>
+        <div class="cta">
+          <button id="dlBtn" class="btn">⬇️ Скачать APK</button>
+          <a id="fallbackLink" class="btn ghost" href="#" download>Резервная ссылка</a>
+        </div>
+        <div id="log" class="log"></div>
+      </div>
+
+      <div class="grid">
+        <section class="card" style="padding:20px">
+          <h2 style="margin-top:0">Что умеет</h2>
+          <ul>
+            <li>Очистка кеша, apk-остатков и временных файлов</li>
+            <li>Ускорение запуска приложений, контроль автозагрузки</li>
+            <li>Оптимизация энергопотребления и фоновой активности</li>
+            <li>Уведомления о переполнении памяти</li>
+          </ul>
+          <p style="margin-top:14px; font-size:13px; opacity:.8">*Оценка по результатам внутренних тестов; эффект зависит от устройства.</p>
+        </section>
+
+        <section class="card" style="padding:20px">
+          <h2 style="margin-top:0">Как установить APK</h2>
+          <ol style="margin:0; padding-left:18px">
+            <li>Нажмите «Скачать APK»</li>
+            <li>Откройте файл в уведомлениях или «Загрузках»</li>
+            <li>Если Android спросит — разрешите установку из этого источника</li>
+          </ol>
+          <p style="margin-top:12px"><span class="ok">Совет:</span> если браузер блокирует — используйте стандартный «Загрузки/Downloads».</p>
+        </section>
+      </div>
+
+      <section class="card" style="padding:20px">
+        <h2 style="margin-top:0">Вопросы и ответы</h2>
+        <p><b>Это безопасно?</b><br/>Мы не запрашиваем лишних разрешений. Вы можете удалить приложение в любой момент.</p>
+        <p><b>Что если ссылка не открывается?</b><br/>Используйте «Резервную ссылку» ниже: она ведёт на тот же файл.</p>
+        <p><b>Откуда скачивание?</b><br/>Файл размещён на Яндекс.Диске. Мы запрашиваем для вас прямую временную ссылку через официальный API.</p>
+      </section>
+
+      <p class="foot">© 2025 Android Update & Cleaner. Все права защищены.</p>
+    </div>
+  </header>
+
+  <script>
+    // ====== НАСТРОЙКИ ССЫЛКИ НА ЯНДЕКС.ДИСК ======
+    // Публичная ссылка на ресурс (файл или папку):
+    const PUBLIC_LINK = 'https://disk.yandex.ru/d/qQmg2txLwqvLnQ';
+    // Если публичная ссылка ведёт на ПАПКУ — укажи имя файла внутри неё:
+    const FILE_NAME   = 'app.apk'; // если ссылка ведёт СРАЗУ на файл — оставь '' (пусто)
+
+    const API = 'https://cloud-api.yandex.net/v1/disk/public/resources/download';
+
+    const logEl = document.getElementById('log');
+    const btn = document.getElementById('dlBtn');
+    const fallback = document.getElementById('fallbackLink');
+
+    function log(msg, type){
+      logEl.textContent = (type ? `[${type}] ` : '') + msg;
+    }
+
+    async function getDirectHref() {
+      const u = new URL(API);
+      u.searchParams.set('public_key', PUBLIC_LINK);
+      if (FILE_NAME) u.searchParams.set('path', FILE_NAME);
+      const r = await fetch(u.toString(), { method:'GET' });
+      if (!r.ok) throw new Error('Yandex API ' + r.status);
+      const j = await r.json();
+      if (!j.href) throw new Error('href not provided');
+      return j.href;
+    }
+
+    async function startDownload() {
+      btn.disabled = true; btn.textContent = 'Готовим загрузку…';
+      try {
+        const href = await getDirectHref();
+        // Настраиваем резервную ссылку на тот же href
+        fallback.href = href; fallback.setAttribute('download', '');
+        // Перенаправление — браузер начнёт скачивание
+        window.location.assign(href);
+        log('Если загрузка не началась — нажмите «Резервная ссылка».', 'ok');
+        btn.textContent = 'Скачать снова';
+        btn.disabled = false;
+      } catch (e) {
+        log('Не удалось получить прямую ссылку: ' + e.message, 'err');
+        btn.textContent = 'Повторить попытку';
+        btn.disabled = false;
+      }
+    }
+
+    // Кнопка «Скачать APK»
+    btn.addEventListener('click', startDownload);
+
+    // Дополнительно: авто-подготовка резервной ссылки при открытии страницы
+    (async () => {
+      try {
+        const href = await getDirectHref();
+        fallback.href = href; fallback.setAttribute('download', '');
+        log('Готово к установке. Нажмите «Скачать APK».', 'ok');
+      } catch (e) {
+        log('Резервная ссылка пока недоступна: ' + e.message, 'warn');
+      }
+    })();
+  </script>
+</body>
+</html>
